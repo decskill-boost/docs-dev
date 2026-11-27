@@ -409,3 +409,11 @@ tr:last-child td {
     padding: var(--space-xs) 0;
   }
 }
+
+/* Mermaid diagrams: match the label line height to Mermaid's own text measurement,
+   so the last line of multi-line labels is not clipped */
+.docusaurus-mermaid-container foreignObject div,
+.docusaurus-mermaid-container foreignObject span,
+.docusaurus-mermaid-container foreignObject p {
+  line-height: 1.5;
+}
