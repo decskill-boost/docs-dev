@@ -8,7 +8,11 @@ description: What every Tech Lead must ensure on a project, including what must 
 
 The Tech Lead is accountable for security on their project. That does not mean doing everything personally. It means making sure that **every security topic has an owner**, that the owner is doing it, and that there is a record of it.
 
-Many topics belong to the client: hosting, production access, backups, monitoring. They still appear on this page. When the client owns a topic, the Tech Lead's job is to **confirm it is in place, know who owns it, and record what was agreed**. When nobody owns a topic, the Tech Lead raises it with the client in writing. An unowned gap is a project risk, not someone else's problem.
+Many topics belong to the client: hosting, production access, backups, monitoring, and in particular **security tools and security specialists**. They still appear on this page. When the client owns a topic, the Tech Lead's job is to **confirm it is in place, know who owns it, and record what was agreed**. When nobody owns a topic, the Tech Lead raises it with the client in writing. An unowned gap is a project risk, not someone else's problem.
+
+:::info Security tools and specialists are the client's
+Security analysis tools (static analysis, dependency, secret and container scanning, dynamic scanning), penetration testing, security monitoring (SOC, SIEM) and the security team itself are normally provided by the client, in every engagement model. Decskill teams **use** those tools, **act on** their findings in the code we deliver, give the client's security team what it needs, and **raise it in writing** when something is missing. See [When the client has no security tools](./security-testing#when-the-client-has-no-security-tools).
+:::
 
 ## Engagement models
 
@@ -26,22 +30,31 @@ Default owners per model. **D** = Decskill, **C** = Client, **S** = Shared (both
 
 | Area | Build | Build and run | Embedded |
 |------|:-----:|:-------------:|:--------:|
+| **Security tools and specialists** | | | |
+| Security analysis tools: static analysis, dependency, secret and container scanning | C | C | C |
+| Dynamic scanning and penetration testing | C | C | C |
+| Security monitoring (SOC, SIEM) and response to security alerts | C | C | C |
+| Client security team: reviewing findings, accepting risks on client systems | C | C | C |
+| Leading security incident response on client systems | C | C | C |
+| **Development** | | | |
 | Security requirements and acceptance criteria | S | S | C |
 | Threat modelling and architecture review | D | D | S |
 | Secure coding and code review | D | D | S |
-| Static analysis, dependency and secret scanning | D | D | S |
+| Integrating the client's security tools in the pipeline and acting on their findings | D | D | S |
+| Fixing vulnerabilities in our code and dependencies | D | D | S |
+| Security events emitted by our application (audit and security logging) | D | D | S |
+| Reporting incidents and supporting the client's response | D | D | D |
+| **Platform and operations** | | | |
 | Repository platform and repository access | S | D | C |
 | CI/CD pipelines | S | D | C |
 | Hosting, cloud accounts and network | C | D | C |
 | Operating system, runtime and platform patching | C | D | C |
-| Fixing vulnerabilities in our code and dependencies | D | D | S |
 | Production access | C | D | C |
 | Production secrets and keys | C | D | C |
 | Application user and role management | C | S | C |
-| Logging, monitoring and alerting | S | D | C |
+| Availability and performance monitoring | C | D | C |
 | Backups, restore tests and disaster recovery | C | D | C |
-| Penetration testing | S | S | C |
-| Security incident response | S | S | S |
+| **Governance** | | | |
 | Personal data protection (controller / processor roles) | S | S | S |
 | Change approval for production releases | C | S | C |
 | Decommissioning and data return or deletion | S | S | C |
@@ -57,13 +70,15 @@ Raise these topics at kickoff and record the answers. If the client has no answe
 5. **Production** – who deploys to production, who approves releases, and whether a change board is involved.
 6. **Secrets** – who creates, stores and rotates production credentials and certificates.
 7. **Vulnerabilities** – who monitors and patches the platform, runtime and infrastructure, and the agreed fix timelines.
-8. **Security testing** – whether penetration tests are required, who commissions them, and how findings are handed over.
-9. **Monitoring** – who receives alerts, during which hours, and how quickly they respond.
-10. **Backups and recovery** – what is backed up, how often, retention, recovery targets, and when restores were last tested.
-11. **Incidents** – how each party notifies the other, contact points on both sides, and notification deadlines.
-12. **Subcontractors and tools** – whether the client allows subcontractors, offshore access, cloud services or AI assistants on the project.
-13. **Regulation** – sector rules and laws that apply to the client and therefore to the project: the GDPR, NIS2 (for essential and important entities, such as energy, health, transport and digital infrastructure), DORA (for financial entities and their ICT providers), and any sector-specific requirements. These often impose incident notification deadlines, supplier obligations and audit rights.
-14. **End of project** – what happens to code, data, accounts and documentation when the engagement ends.
+8. **Security tools** – which analysis tools the client provides (static analysis, dependency, secret and container scanning, dynamic scanning), how they are connected to the project's repositories and pipelines, and which team members can see the findings.
+9. **Security testing** – whether penetration tests are required, when the client schedules them, and how findings that concern our work are handed over and retested.
+10. **Security team** – the client's security contacts: who reviews findings, who accepts risks and exceptions on the client's systems, who leads incident response, and how to reach them outside working hours.
+11. **Monitoring** – who runs security monitoring and who receives alerts, during which hours, how quickly they respond, and which events our application must emit for them.
+12. **Backups and recovery** – what is backed up, how often, retention, recovery targets, and when restores were last tested.
+13. **Incidents** – how each party notifies the other, contact points on both sides, and notification deadlines.
+14. **Subcontractors and tools** – whether the client allows subcontractors, offshore access, cloud services or AI assistants on the project.
+15. **Regulation** – sector rules and laws that apply to the client and therefore to the project: the GDPR, NIS2 (for essential and important entities, such as energy, health, transport and digital infrastructure), DORA (for financial entities and their ICT providers), and any sector-specific requirements. These often impose incident notification deadlines, supplier obligations and audit rights.
+16. **End of project** – what happens to code, data, accounts and documentation when the engagement ends.
 
 ## Checklist by area
 
@@ -77,7 +92,8 @@ Use this list at kickoff, before go-live, and in every periodic review. Each ite
 - [ ] Data handled by the system identified and classified ([Data Protection](./data-protection))
 - [ ] Project security record created in the project repository
 - [ ] Security work (threat model, scans, tests, reviews) planned in the backlog and estimates
-- [ ] Security contacts on both sides identified and written down
+- [ ] Security contacts on both sides identified and written down, including the client's security team
+- [ ] Security tools provided by the client identified; if there are none, the gap raised in writing
 
 ### Team and access
 
@@ -95,7 +111,7 @@ Use this list at kickoff, before go-live, and in every periodic review. Each ite
 - [ ] Code stored only in organisation-managed repositories, private by default ([Source Code and Repositories](./source-code-and-repositories))
 - [ ] Main and release branches protected: pull requests, required reviews and required checks
 - [ ] CODEOWNERS set for sensitive paths (pipelines, infrastructure, authentication)
-- [ ] Secret scanning and push protection enabled
+- [ ] Secret scanning and push protection enabled on the client's platform, or a pre-commit fallback in place
 - [ ] Pipeline credentials stored in the pipeline secret store, with least privilege
 - [ ] Third-party pipeline actions or tasks pinned to a version or commit
 
@@ -109,7 +125,7 @@ Use this list at kickoff, before go-live, and in every periodic review. Each ite
 
 ### Dependencies and vulnerabilities
 
-- [ ] Dependency scanning enabled on every repository ([Dependencies and Vulnerabilities](./dependencies-and-vulnerabilities))
+- [ ] Dependency scanning (the client's tool, or the fallback) active on every repository ([Dependencies and Vulnerabilities](./dependencies-and-vulnerabilities))
 - [ ] New alerts triaged at least weekly
 - [ ] Fix timelines met, or an exception recorded
 - [ ] Runtimes, frameworks and base images on supported versions, with an upgrade plan before end of support
@@ -117,9 +133,9 @@ Use this list at kickoff, before go-live, and in every periodic review. Each ite
 
 ### Testing and release
 
-- [ ] Static analysis and dependency scans run on every pull request with a quality gate ([Security Testing](./security-testing))
+- [ ] The client's analysis tools run on every pull request with a quality gate, and the team can see the findings ([Security Testing](./security-testing))
 - [ ] Security tests for authentication and authorisation in the test suite
-- [ ] Dynamic scan or penetration test performed when required, with findings tracked to closure
+- [ ] Penetration tests and dynamic scans scheduled by the client when required; findings that concern our work received, fixed and retested
 - [ ] Release checklist completed for every production release ([Security Checklists](./checklists#release))
 - [ ] Rollback plan defined for every production release
 
@@ -130,7 +146,7 @@ Use this list at kickoff, before go-live, and in every periodic review. Each ite
 - [ ] Infrastructure defined as code and reviewed like application code
 - [ ] Changes reach production only through the pipeline; emergency changes reviewed afterwards
 - [ ] Backups, restore tests and recovery targets confirmed with whoever owns them ([Operations and Resilience](./operations-and-resilience))
-- [ ] Security events logged, logs protected, alerts routed to someone who responds ([Logging and Monitoring](./logging-and-monitoring))
+- [ ] Our application emits the security events the client's monitoring needs; who responds to alerts confirmed with the client ([Logging and Monitoring](./logging-and-monitoring))
 
 ### Incidents
 
@@ -188,6 +204,6 @@ If you find a gap you cannot close, such as missing backups, shared accounts on 
 
 1. Raise it with the client in writing and propose a solution.
 2. Record it in the project security record, with the date and who was informed.
-3. If it affects the security of our work or data, inform the Security Officer.
+3. If it is a security gap, tell the client's security team. If it affects the security of our own work, people or data, also inform Decskill's Security Officer.
 
 Raising a risk and recording it protects the client, the team and Decskill, even when the fix is outside our control.

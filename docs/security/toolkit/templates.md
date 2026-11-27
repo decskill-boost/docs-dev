@@ -33,6 +33,9 @@ Last reviewed: <date> by <name>, with <client contact>
 
 | Area                                   | Owner (Decskill / Client / Shared) | Contact | Notes / agreement reference |
 |----------------------------------------|------------------------------------|---------|-----------------------------|
+| Security tools (SAST, SCA, secrets)    |                                    |         |                             |
+| Client security team / contacts        |                                    |         |                             |
+| Security monitoring (SOC / SIEM)       |                                    |         |                             |
 | Security requirements                  |                                    |         |                             |
 | Threat modelling, architecture review  |                                    |         |                             |
 | Repository platform and access         |                                    |         |                             |
@@ -42,7 +45,7 @@ Last reviewed: <date> by <name>, with <client contact>
 | Production access                      |                                    |         |                             |
 | Production secrets and keys            |                                    |         |                             |
 | Application users and roles            |                                    |         |                             |
-| Logging, monitoring, alerting          |                                    |         |                             |
+| Availability monitoring                |                                    |         |                             |
 | Backups, restore tests, DR             |                                    |         |                             |
 | Penetration testing                    |                                    |         |                             |
 | Incident notification                  |                                    |         |                             |
@@ -125,6 +128,7 @@ Compensating measures:<what reduces the risk in the meantime>
 Plan to comply:       <what would remove the need for this exception, and when>
 Expiry date:          <date, at most 12 months>
 
+Client decision (if the reason is a client decision): <what, by whom, date>
 Decision:  Approved | Rejected        By: <Security Officer>        Date: <date>
 ```
 

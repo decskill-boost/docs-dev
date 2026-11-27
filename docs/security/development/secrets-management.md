@@ -78,7 +78,7 @@ A secret is leaked if it was committed (even to a private repository, even if th
 ```mermaid
 flowchart TD
     A["Secret exposed"] --> B["1. Revoke or rotate it<br/>immediately"]
-    B --> C["2. Report it<br/>Tech Lead + Security Officer"]
+    B --> C["2. Report it<br/>Tech Lead + client<br/>security team"]
     C --> D["3. Check for misuse<br/>access logs of the<br/>affected system"]
     D --> E{"Signs of<br/>misuse?"}
     E -->|"yes"| F["Handle as a<br/>security incident"]
@@ -88,7 +88,7 @@ flowchart TD
 ```
 
 1. **Revoke or rotate** the secret first. Removing the commit does not help: the secret has to be treated as known.
-2. **Report** it to the Tech Lead and the Security Officer ([Reporting Incidents](./incident-reporting)). If the secret belongs to a client, the client is informed as agreed.
+2. **Report** it to the Tech Lead and, when the secret gives access to client systems, to the client's security team following their procedure ([Reporting Incidents](./incident-reporting)). Decskill's Security Officer is also informed.
 3. **Check** the access logs of the affected system for use of the secret since it was exposed.
 4. **Clean up** after rotation: remove it from the repository history (for example with `git filter-repo`), the ticket or the chat.
 5. **Prevent** a repeat: add the missing scanning, hooks or secret manager integration.

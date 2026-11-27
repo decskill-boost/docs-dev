@@ -123,7 +123,8 @@ When a client has its own security requirements, apply both. If they conflict, f
 | **Reviewer** | Checks every pull request against the [pull request checklist](./checklists#pull-request); does not approve changes they do not understand. |
 | **Tech Lead** | Accountable for security on the project: makes sure every topic has an owner, including the ones the client owns. See [Tech Lead Responsibilities](./tech-lead-responsibilities). |
 | **Project / Delivery Manager** | Plans time for security work; captures the client's security and contractual requirements; makes sure access is granted and removed when people join or leave the project. |
-| **Security Officer** | Owns these guidelines; approves exceptions to MUST rules; coordinates incident response; runs periodic reviews of access and practices. |
+| **Security Officer** (Decskill) | Owns these guidelines; approves exceptions to Decskill's MUST rules; is informed of every incident and leads the response on Decskill's own systems, devices and accounts; is the contact point for clients' security teams. |
+| **Client security team** | Provides the security tools (analysis, testing, monitoring) and specialists; reviews findings; accepts risks on the client's systems; leads incident response on the client's systems. |
 | **Data Protection Officer** | Advises on personal data; is informed immediately of any suspected personal data breach. |
 
 ## Onboarding and awareness
@@ -137,7 +138,7 @@ When a client has its own security requirements, apply both. If they conflict, f
 When a MUST rule cannot be followed (for example, a client platform does not support a required control):
 
 1. The Tech Lead documents the rule affected, the reason, the risk, the compensating measures and an expiry date, using the [exception request template](/docs/security/templates#exception-request).
-2. The Security Officer approves or rejects it.
+2. The Security Officer approves or rejects it. When the reason is a client decision, for example the client does not provide a security tool or accepts a risk on its own system, the client's decision is recorded too: what was decided, by whom and when.
 3. The approved exception is stored with the project documentation.
 4. Exceptions last at most 12 months. They are reviewed when they expire, or earlier if the situation changes.
 

@@ -23,9 +23,10 @@ A security event is anything that could affect the confidentiality, integrity or
 
 ## How to report
 
-1. **Tell your Tech Lead and the Security Officer** straight away, through the security contact listed in the company's internal directory. If you cannot reach them, escalate to your manager. Do not wait for the next working day.
-2. If it involves a **client system**, also follow the client's incident procedure, as agreed in the [project security record](./tech-lead-responsibilities#project-security-record).
-3. If **personal data** may be involved, the Data Protection Officer is informed immediately ([Personal data breaches](#personal-data-breaches)).
+1. **Tell your Tech Lead** straight away. Do not wait for the next working day.
+2. If it involves a **client system or client data**, follow the **client's incident procedure** and report it to the client's security team, as agreed in the [project security record](./tech-lead-responsibilities#project-security-record). The client's security team leads the response on its systems.
+3. **Inform Decskill's Security Officer** through the security contact listed in the company's internal directory, so Decskill can support the client and meet its own obligations. For incidents on Decskill's own systems, devices or accounts, the Security Officer leads the response. If you cannot reach anyone, escalate to your manager.
+4. If **personal data** may be involved, the Data Protection Officer is informed immediately ([Personal data breaches](#personal-data-breaches)).
 
 Include what you know, and do not wait to have everything:
 
@@ -46,7 +47,7 @@ Include what you know, and do not wait to have everything:
 
 ## Severity
 
-The Security Officer, or the incident lead they appoint, confirms the severity.
+The client's security team confirms the severity of incidents on client systems. Decskill's Security Officer does so for incidents on Decskill's own systems, devices and accounts.
 
 | Severity | Description | Examples |
 |----------|-------------|----------|
@@ -59,10 +60,10 @@ The Security Officer, or the incident lead they appoint, confirms the severity.
 
 ```mermaid
 flowchart TD
-    A["Detect<br/>anyone notices<br/>something"] --> B["Report<br/>Tech Lead +<br/>Security Officer"]
-    B --> C["Triage<br/>confirm, set severity,<br/>appoint incident lead"]
-    C --> N{"Client or personal<br/>data involved?"}
-    N -->|"yes"| NOT["Notify client and DPO<br/>within agreed deadlines"]
+    A["Detect<br/>anyone notices<br/>something"] --> B["Report<br/>Tech Lead + client<br/>security team"]
+    B --> C["Triage<br/>client security team<br/>sets severity, leads"]
+    C --> N{"Personal data<br/>involved?"}
+    N -->|"yes"| NOT["Inform DPOs<br/>within agreed deadlines"]
     N -->|"no"| D
     NOT --> D["Contain<br/>stop the damage:<br/>revoke, isolate, block"]
     D --> E["Eradicate<br/>remove the cause:<br/>patch, clean, rotate"]
@@ -70,9 +71,10 @@ flowchart TD
     F --> G["Post-incident review<br/>lessons and actions"]
 ```
 
-- The **incident lead** coordinates the response, keeps a timeline of events and decisions in an [incident report](/docs/security/templates#incident-report), and communicates with the people involved.
+- The **incident lead**, normally from the client's security team, coordinates the response, keeps a timeline of events and decisions, and communicates with the people involved. On Decskill's own systems, the Security Officer appoints the incident lead and the timeline is kept in an [incident report](/docs/security/templates#incident-report).
+- The Decskill team **supports** the response: provides information about the code and the system, preserves evidence, and implements and deploys fixes.
 - **Evidence** (logs, affected files, screenshots, commits) is preserved before systems are cleaned or rebuilt.
-- Communication with the client is coordinated by the incident lead with the Project or Delivery Manager, not by individual team members.
+- Decskill's communication with the client is coordinated by the Project or Delivery Manager, not by individual team members.
 
 ## Personal data breaches
 
@@ -91,7 +93,7 @@ Follow [What to do if a secret leaks](./secrets-management#what-to-do-if-a-secre
 
 ### Lost or stolen device
 
-1. Report it immediately to the Security Officer and IT.
+1. Report it immediately to the Security Officer and IT. If the device was provided by the client, report it to the client too, following their procedure.
 2. IT locks or wipes the device remotely and revokes its sessions and certificates.
 3. Change passwords and revoke tokens, SSH keys and cloud CLI sessions that were on the device.
 4. The Tech Lead assesses which client code or data was on the device and informs the client if needed.
@@ -105,7 +107,7 @@ Follow [What to do if a secret leaks](./secrets-management#what-to-do-if-a-secre
 
 ### Vulnerability in a system we deliver
 
-1. Report it to the Tech Lead and the Security Officer. Do not discuss it publicly.
+1. Report it to the Tech Lead and the client's security team. Do not discuss it publicly.
 2. Assess severity and whether it has been exploited, by checking the logs.
 3. Inform the client as agreed, and fix it within the [fix timelines](./dependencies-and-vulnerabilities#fix-timelines). If it has been exploited, handle it as an incident.
 

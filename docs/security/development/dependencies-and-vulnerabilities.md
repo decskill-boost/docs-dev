@@ -40,7 +40,9 @@ Significant new dependencies, such as a new framework, an authentication library
 
 ## Scanning
 
-| What | Tool examples | When |
+The scanning tools are normally provided by the client ([Security Testing](./security-testing)). The team connects them to every repository and acts on their results. If the client has none, apply the [minimum fallback](./security-testing#when-the-client-has-no-security-tools).
+
+| What | Common tools | When |
 |------|---------------|------|
 | Application dependencies | Dependabot, Renovate, `npm audit`, OWASP Dependency-Check, Snyk | Every pull request, and daily or weekly on the main branch |
 | Container images | Trivy, Grype, registry scanning (ACR, ECR, Harbor) | Every image build, and continuously in the registry |
@@ -75,7 +77,7 @@ flowchart TD
     C -->|"no"| D["Dismiss with reason<br/>recorded in the alert"]
     C -->|"yes"| E["Confirm severity<br/>and create ticket<br/>with due date"]
     E --> F{"Actively exploited<br/>and reachable?"}
-    F -->|"yes"| G["Mitigate within 72h<br/>inform Security Officer<br/>and client"]
+    F -->|"yes"| G["Mitigate within 72h<br/>inform client<br/>security team"]
     F -->|"no"| H["Plan fix within<br/>timeline"]
     G --> H
     H --> I{"Can meet<br/>timeline?"}
@@ -84,7 +86,7 @@ flowchart TD
     K --> J
 ```
 
-- The Tech Lead triages new alerts **at least weekly**. Critical alerts are looked at the same day.
+- The Tech Lead triages new alerts **at least weekly**, together with the client's security team when it reviews the same findings. Critical alerts are looked at the same day.
 - Every confirmed vulnerability has a ticket with its severity and due date.
 - Dismissed alerts always have a reason ("not reachable", "false positive", "development dependency only").
 - When the client owns the platform or runtime, the Tech Lead reports platform vulnerabilities to the client and records it.

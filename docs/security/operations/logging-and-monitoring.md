@@ -97,7 +97,9 @@ Retention periods are agreed with the client and recorded in the project securit
 
 ## Monitoring and alerting
 
-Logs that nobody looks at do not detect anything. Each operated system has alerts for at least:
+Logs that nobody looks at do not detect anything. **Security monitoring** (a SOC or a SIEM, and the people who respond to its alerts) is normally provided by the client. Our part is to make sure the application emits the events they need, and that every system we operate has someone responding to its alerts.
+
+Each operated system has alerts for at least:
 
 - spikes in failed logins or MFA failures;
 - spikes in authorisation failures, or one user hitting many different resource IDs;

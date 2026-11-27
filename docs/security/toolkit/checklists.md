@@ -17,7 +17,8 @@ Copy these checklists into tickets, pull request templates or the project securi
 - [ ] Data handled by the system identified and classified; personal data and controller/processor roles identified ([Data Protection](./data-protection))
 - [ ] Environments defined, with who hosts them and who can access each one
 - [ ] Repository created: private, branch protection, CODEOWNERS, secret scanning and push protection ([Source Code and Repositories](./source-code-and-repositories))
-- [ ] Pipelines with static analysis, dependency and secret scanning, and a quality gate ([Security Testing](./security-testing))
+- [ ] Security tools provided by the client identified and connected to the pipelines, with a quality gate; if there are none, the gap raised in writing and the fallback in place ([Security Testing](./security-testing#when-the-client-has-no-security-tools))
+- [ ] Client security team and contacts identified: who reviews findings, accepts risks and leads incident response
 - [ ] Secret manager defined for each environment ([Secrets Management](./secrets-management))
 - [ ] AI assistants and cloud services agreed with the client ([Third Parties, Cloud and AI Tools](./third-parties-cloud-and-ai-tools))
 - [ ] Incident contacts and notification process agreed with the client ([Reporting Incidents](./incident-reporting))
@@ -65,8 +66,8 @@ Reviewers check these items rather than only ticking them. See [Secure Coding](.
 All release items, plus:
 
 - [ ] Threat model up to date and reviewed ([Secure Development Lifecycle](./secure-development-lifecycle#threat-modelling))
-- [ ] Penetration test done for internet-facing systems with personal or confidential data, and critical/high findings fixed
-- [ ] Logging, monitoring and alerting in place, with a named owner for alerts ([Logging and Monitoring](./logging-and-monitoring))
+- [ ] Penetration test done by the client for internet-facing systems with personal or confidential data (or recommended in writing), and critical/high findings in our code fixed
+- [ ] Security events emitted for the client's monitoring; alert owners confirmed with the client ([Logging and Monitoring](./logging-and-monitoring))
 - [ ] Backups configured and a restore tested; recovery objectives agreed ([Operations and Resilience](./operations-and-resilience))
 - [ ] Production access limited and reviewed; break-glass procedure defined ([Access Management](./access-management#privileged-access))
 - [ ] Test accounts, sample data and non-production integrations removed from production

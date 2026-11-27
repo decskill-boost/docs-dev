@@ -41,6 +41,8 @@ description: Security terms used in these guidelines
 | **SCA** | Software composition analysis: scanning dependencies for known vulnerabilities and licence issues. |
 | **Secret** | Any value that grants access or proves identity: passwords, keys, tokens, certificates, connection strings. |
 | **Secret manager** | A service that stores secrets securely and controls and logs access to them, such as Azure Key Vault or AWS Secrets Manager. |
+| **SIEM** | Security information and event management: a platform that collects logs from many systems and raises security alerts. |
+| **SOC** | Security operations centre: the team that monitors security alerts and responds to them, usually provided by the client or a specialised supplier. |
 | **SSO** | Single sign-on: signing in once through a central identity provider to access many systems. |
 | **SSRF** | Server-side request forgery: making a server send requests to destinations chosen by an attacker, often internal ones. |
 | **STRIDE** | A threat categorisation: Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Elevation of privilege. |

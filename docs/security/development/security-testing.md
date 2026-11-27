@@ -9,9 +9,13 @@ description: Which security tests run, when, and what blocks a merge or a releas
 
 Security testing combines automated checks on every change, security tests written by the team, and independent testing before important releases.
 
+:::info Who provides the tools
+Security testing tools and specialists are normally provided by the **client**: analysis tools and their licences, dynamic scanning, penetration testers and the security team that reviews the results. Decskill teams integrate those tools into the project's pipelines, keep the quality gate, fix the findings in the code we deliver, and write the security tests that belong to the code. When the client has no tools, see [below](#when-the-client-has-no-security-tools).
+:::
+
 ## Types of security testing
 
-| Test | What it finds | Tool examples | When |
+| Test | What it finds | Common tools | When |
 |------|---------------|---------------|------|
 | **Static analysis (SAST)** | Insecure code patterns: injection, weak crypto, hard-coded secrets | SonarQube / SonarCloud, CodeQL, Semgrep | Every pull request |
 | **Dependency scanning (SCA)** | Known vulnerabilities and licence issues in libraries | Dependabot, Renovate, OWASP Dependency-Check, Snyk | Every pull request, and scheduled |
@@ -19,7 +23,7 @@ Security testing combines automated checks on every change, security tests writt
 | **Container and IaC scanning** | Vulnerable images, insecure infrastructure settings | Trivy, Checkov | Every build touching images or infrastructure |
 | **Security unit and integration tests** | Broken authorisation, missing validation, regressions | The project's test framework | Every pull request |
 | **Dynamic analysis (DAST)** | Runtime issues: headers, cookies, injection, misconfiguration | OWASP ZAP, Burp Suite | Before major releases of web applications, and SHOULD run regularly in test environments |
-| **Penetration test** | What a skilled attacker can actually do | Independent testers | See [Penetration testing](#penetration-testing) |
+| **Penetration test** | What a skilled attacker can actually do | Independent testers, commissioned by the client | See [Penetration testing](#penetration-testing) |
 
 ## Quality gate
 
@@ -65,16 +69,33 @@ describe("GET /invoices/:id", () => {
 
 ## Penetration testing
 
-| System | Penetration test |
-|--------|------------------|
+Penetration tests are commissioned by the client. These are the frequencies we recommend to the client:
+
+| System | Recommended penetration test |
+|--------|------------------------------|
 | Internet-facing, handling personal or confidential data | Before first go-live, after major changes, and at least once a year |
 | Internet-facing, public information only | Before first go-live; afterwards based on risk |
 | Internal systems | Based on risk and client requirements |
 
-- Penetration tests are done by **independent testers**: an external company, or a team not involved in building the system.
-- Who commissions and pays for the test is agreed with the client ([shared responsibility matrix](./tech-lead-responsibilities#shared-responsibility-matrix)). When the client runs it, the Tech Lead asks for the findings that concern our work.
+- Penetration tests are done by **independent testers** chosen by the client: an external company or the client's own security team.
+- Decskill's part is to prepare the test environment, give the testers the information they need (scope, test accounts, documentation), receive the findings that concern our work, fix them and support the retest.
+- If the client does not plan penetration tests for an internet-facing system with personal or confidential data, the Tech Lead recommends it in writing and records the answer.
 - Testing requires **written authorisation** from the system owner, with scope, dates and contacts. Never test a system, ours or anyone else's, without it.
 - Findings are tracked as vulnerabilities with the same fix timelines. Critical and high findings are retested after the fix.
+
+## When the client has no security tools
+
+Some clients have no analysis tools, or none for the project's stack. In that case:
+
+1. The Tech Lead **raises it in writing** with the client, explains the risk, and proposes tools. Record the client's answer in the [project security record](./tech-lead-responsibilities#project-security-record).
+2. Until the client decides, the team applies a **minimum fallback** that needs no licence and keeps the code inside approved environments:
+   - the security features already built into the repository platform, where available (for example dependency alerts and secret scanning);
+   - the package manager's own audit command in the pipeline (`npm audit`, `dotnet list package --vulnerable`, `pip-audit`, `mvn dependency-check:check`);
+   - a pre-commit secret scanner such as Gitleaks on developer machines;
+   - security unit and integration tests written by the team.
+3. Never upload the client's code to an external scanning service, or run a dynamic scan against the client's environments, without the client's **written approval**.
+
+The fallback reduces the risk. It does not replace the client's decision, which stays recorded.
 
 ## Testing environments
 

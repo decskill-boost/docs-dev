@@ -13,7 +13,7 @@ Source code is one of our most valuable assets, and very often it belongs to a c
 
 - Code MUST be stored only in **organisation-managed repositories**: the Decskill organisation on GitHub, or the client's own platform (Azure DevOps, GitLab, Bitbucket, GitHub).
 - Code MUST NOT be stored in personal accounts, personal cloud drives, public gists, paste sites or online formatters.
-- Repositories are **private by default**. Making a repository public requires approval from the Tech Lead and the Security Officer, after checking that it contains no secrets, client information or personal data in its full history.
+- Repositories are **private by default**. Making a repository public requires approval from the Tech Lead and the Security Officer (and the client's written permission for client code), after checking that it contains no secrets, client information or personal data in its full history.
 - Forking a private repository into a personal account is not allowed.
 - Client code is never reused in another client's project without the original client's written permission.
 
@@ -86,7 +86,7 @@ Every repository has a `.gitignore` that covers these files for its stack.
 
 ## Secret scanning
 
-- **Secret scanning** and **push protection** MUST be enabled on every repository (GitHub secret scanning, GitLab secret detection, or an equivalent such as Gitleaks in the pipeline).
+- **Secret scanning** and **push protection** MUST be enabled on every repository (GitHub secret scanning, GitLab secret detection, or an equivalent such as Gitleaks in the pipeline). On client platforms this is the client's tooling. If it is not available, raise it with the client and use the pre-commit hook below as a minimum.
 - Developers SHOULD also run a pre-commit hook, so secrets are caught before they leave the laptop:
 
 ```yaml
