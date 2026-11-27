@@ -4,7 +4,7 @@
   "link": {
     "type": "generated-index",
     "title": "Security",
-    "description": "Security best practices, guidelines, and vulnerability prevention.",
+    "description": "How we build, change and operate software securely: lifecycle, coding, access, data, operations and incident response.",
     "slug": "/security"
   }
 }

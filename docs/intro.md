@@ -22,6 +22,17 @@ Comprehensive guidelines and coding standards for various technologies:
 
 [Explore Best Practices →](/docs/best-practices)
 
+### Security
+
+How we build, change and operate software securely:
+
+- **Secure Development Lifecycle** - Security in every phase of a project
+- **Secure Coding** - OWASP Top 10 and practical coding rules
+- **Tech Lead Responsibilities** - What every project must ensure, with the client
+- **Incident Reporting** - What to do when something goes wrong
+
+[Explore Security →](/docs/security)
+
 ### Innovation Hub
 
 A collaborative space to propose and discuss improvements:

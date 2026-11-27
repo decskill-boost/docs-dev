@@ -28,7 +28,7 @@ Welcome to the Decskill Best Practices guide. Here you'll find comprehensive gui
 ### 4. Security First
 - Validate all inputs
 - Never expose sensitive data
-- Follow OWASP guidelines
+- Follow OWASP guidelines (see [Secure Coding](/docs/security/secure-coding))
 
 ## Language-Specific Guidelines
 

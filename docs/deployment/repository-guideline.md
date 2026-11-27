@@ -51,9 +51,10 @@ Follow established coding standards for each language:
 - **Python**: PEP8
 - **Java**: Google Java Style Guide
 
-## 8. Security and Compliance
-- Ensure repositories follow the security standards defined by ISO 27001.
-- Integrate vulnerability scanning for dependencies and code using tools like SonarQube and Dependabot.
+## 8. Security
+- Follow the [Source Code and Repositories](/docs/security/source-code-and-repositories) guideline: private by default, branch protection, required reviews and secret scanning.
+- Integrate vulnerability scanning for dependencies and code using tools like SonarQube and Dependabot ([Dependencies and Vulnerabilities](/docs/security/dependencies-and-vulnerabilities)).
+- Never commit secrets ([Secrets Management](/docs/security/secrets-management)).
 
 ## 9. Documentation
 - Keep documentation up to date for both developers and end users.

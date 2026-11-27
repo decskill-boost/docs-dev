@@ -13,6 +13,11 @@ const config = {
   onBrokenLinks: "warn",
   onBrokenMarkdownLinks: "warn",
 
+  markdown: {
+    mermaid: true,
+  },
+  themes: ["@docusaurus/theme-mermaid"],
+
   i18n: {
     defaultLocale: "en",
     locales: ["en"],
@@ -26,6 +31,7 @@ const config = {
         docs: {
           sidebarPath: require.resolve("./sidebars.js"),
           editUrl: "https://github.com/decskill-boost/docs-dev/tree/main/",
+          showLastUpdateTime: true,
         },
         blog: {
           showReadingTime: true,
@@ -144,6 +150,13 @@ const config = {
           Copyright © ${new Date().getFullYear()} Decskill. All rights reserved.<br/>
           <span style="color: #627d98; font-size: 0.8rem;">Built with Docusaurus</span>
         </div>`,
+      },
+      mermaid: {
+        theme: { light: "neutral", dark: "dark" },
+        options: {
+          fontFamily: '"IBM Plex Sans", sans-serif',
+          flowchart: { padding: 16, htmlLabels: true },
+        },
       },
       prism: {
         theme: prismThemes.oneLight,
